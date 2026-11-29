@@ -45,19 +45,19 @@ La [regla aplicada a master](https://api.github.com/repos/ISCOUTB/AS_202620_PROY
 
 ## Auditoría de los diez criterios S17
 
-Estados según la [ficha](https://github.com/ISCOUTB/AS_202620_feedback/blob/4849b408e24bc9dfd63075ea29e4c31f25932f71/fichas/semana-17-cierre.md). T, L y D remiten a las revisiones de la primera tabla. El estado institucional depende de la revisión que llegue a master antes del cierre.
+Estados según la [ficha](https://github.com/ISCOUTB/AS_202620_feedback/blob/4849b408e24bc9dfd63075ea29e4c31f25932f71/fichas/semana-17-cierre.md). T, L y D remiten a las revisiones de la primera tabla. La verificación institucional del PR #96 se registra abajo; todo cambio posterior requiere su propio pipeline.
 
 | Criterio | Estado en el candidato | Ruta, evidencia, revisión y límite |
 |---|---|---|
 | 1. Trabajo posterior | Cumple | T y L posteriores a la base #95. La comparación distingue S16 de S17. |
-| 2. Matriz frente a lo recibido | No verificado | [Matriz](matriz-retroalimentacion.md), D. Faltan originales de jurado y pares; el comentario oral sobre colores correspondía a la presentación HTML, no al software. |
+| 2. Matriz frente a lo recibido | Cumple para fuentes disponibles; cotejo independiente no verificado | [Matriz](matriz-retroalimentacion.md). El integrante declara no haber recibido recomendaciones adicionales; no se dispone de originales de jurado y pares ni de exención docente. |
 | 3. Clasificación | Cumple para fuentes disponibles | [Decisiones por fila](matriz-retroalimentacion.md), D. El conjunto completo depende del cotejo anterior. |
 | 4. Justificaciones | Cumple para fuentes disponibles | RF-06 y RF-07 identifican riesgo, dependencia y condición verificable de cierre, D. |
 | 5. Cambios enlazados | Cumple | [Referencia S10](../../.github/s10-produccion.json), [guarda](../../backend/tests/test_propiedad_datos.py), [CI](../../.github/workflows/backend-tests.yml) y [aspectos](../aspectos.md), T/L/D. |
 | 6. Pruebas modificadas | Cumple | T/L. La guarda discrimina propietario, los [tests del CLI](../../scripts/test_verificar_documentacion.py) fallan ante dos clases de defecto. |
 | 7. ADR | Cumple en el candidato | [ADR-0027](../adr/0027-validar-trazabilidad-documental-en-ci.md), implementado y aceptado por el equipo; [conformidad](retrospectiva.md#conformidad-del-equipo). |
 | 8. Diagramas y arc42 | Cumple | [C4 L2](../c4/02-contenedores.md), [C4 L3](../c4/03-componentes-backend.md) y [arc42](../arc42/ARC42.md), D. FastAPI sirve Flutter Web y Publicaciones conserva el único escritor. El cambio afecta CI, sin delta gráfico. |
-| 9. Pipeline posterior a los cambios técnicos | Cumple en a32e3ce; pendiente en el SHA documental posterior y en master | [Cinco runs por SHA](#verificación-independiente-del-candidato-a32e3ce). No trasladar automáticamente el resultado a otro SHA. |
+| 9. Pipeline posterior a los cambios técnicos | Cumple en master 2e500a7 | [Verificación institucional PR #96](#verificación-institucional-del-pr-96). Cada SHA posterior requiere comprobación independiente. |
 | 10. Lección por integrante | Cumple según declaración conjunta | [Retrospectiva](retrospectiva.md#lecciones-individuales-confirmadas): tres lecciones para tres integrantes, confirmadas conjuntamente en el chat. |
 
 ## Matriz transversal del contrato
@@ -66,11 +66,11 @@ Estados según la [ficha](https://github.com/ISCOUTB/AS_202620_feedback/blob/484
 |---|---|---|
 | Organización, nombre y visibilidad | Cumple | [API pública del repo oficial](https://api.github.com/repos/ISCOUTB/AS_202620_PROYECTO_CAMPUSMARKET) devolvió `private=false`. |
 | Estructura | Cumple | En la base existen README, docs/adr, docs/arc42, docs/c4, docs/aspectos.md y docs/ia.md. D conserva esas rutas. |
-| Estado calificable | No verificado | Base y fecha en la tabla de revisiones. El corte del domingo 29/nov a las 23:55 Colombia y la integración institucional son posteriores a esta revisión. |
+| Estado calificable | Master verificado al 29/nov | [PR #96](https://github.com/ISCOUTB/AS_202620_PROYECTO_CAMPUSMARKET/pull/96) integrado el 27/nov a las 19:20 COT, SHA `2e500a797efb109742cf7555b5a08df80def1995`. El docente fija el último master anterior al cierre de SAVIO. |
 | Nombres de ADR | Cumple | D conserva la secuencia 0001–0026 y añade 0027 con nombre kebab-case. |
 | ADR aceptados inmutables | No cumple históricamente | ADR-0002 ya estaba aceptado en `77e1323` y su texto se modificó posteriormente en [04fe631](https://github.com/ISCOUTB/AS_202620_PROYECTO_CAMPUSMARKET/commit/04fe631). ADR-0003 presenta también una [edición tras su aceptación](https://github.com/ISCOUTB/AS_202620_PROYECTO_CAMPUSMARKET/commit/df72b1c). S17 conserva esos archivos y añade 0027. |
 | Registro IA | Cumple en el candidato | [Entrada S17](../ia.md), D, con herramientas, decisiones descartadas y conformidad humana registrada. |
-| Pipeline, Sonar y Gate | No verificado en el futuro SHA institucional | Runs del fork por SHA y check Sonar de la base en este documento. Regla de rama y análisis tienen alcances distintos. |
+| Pipeline, Sonar y Gate | Cumple en 2e500a7 | [Runs institucionales](#verificación-institucional-del-pr-96) y [Sonar](https://github.com/ISCOUTB/AS_202620_PROYECTO_CAMPUSMARKET/runs/140799955179). Regla de rama y análisis tienen alcances distintos. |
 | Secretos | No verificado para todo el historial | [Procedimiento Gitleaks](../../.github/workflows/backend-tests.yml), con tramo Git explícito y checkout. La conclusión depende del alcance del scanner. |
 | Contribuciones | No verificado nominalmente | `git shortlog -sn` de la base mostró cinco firmas con 541, 38, 26, 19 y 10 commits. La correspondencia persona/cuenta requiere confirmación de los tres integrantes. |
 
@@ -105,7 +105,7 @@ En backend aprobaron ambos jobs (test y documentacion), incluidos Ruff, Gitleaks
 
 ### Condiciones de cierre académico
 
-Pendientes: cotejo de los originales del jurado y pares (o confirmación explícita de su ausencia/exención por el docente), verificación de CI y Sonar del SHA institucional; la validación de las lecciones y la ratificación del ADR-0027 quedaron registradas el 27/nov. No se modifica el estado de esos criterios sin evidencia. La ficha S17 evalúa master al cierre, no el fork ni la etiqueta final. No se requiere otra sustentación ni un despliegue para este ajuste documental.
+Pendientes de aquella revisión: cotejo de los originales del jurado y pares (o confirmación explícita de su ausencia/exención por el docente). CI y Sonar institucionales se verificaron posteriormente en el PR #96; la validación de las lecciones y la ratificación del ADR-0027 quedaron registradas el 27/nov. No se modifica el estado de esos criterios sin evidencia. La ficha S17 evalúa master al cierre, no el fork ni la etiqueta final. No se requiere otra sustentación ni un despliegue para este ajuste documental.
 
 
 ## Segundo candidato y actualización de procedencia
@@ -130,3 +130,18 @@ El 27/nov/2026 a las 19:04 (Colombia), los tres integrantes, Nilver García Pime
 [Retrospectiva y conformidad](retrospectiva.md#conformidad-del-equipo) · [ADR-0027](../adr/0027-validar-trazabilidad-documental-en-ci.md) · [PR institucional #96](https://github.com/ISCOUTB/AS_202620_PROYECTO_CAMPUSMARKET/pull/96).
 
 El candidato `e354c1b` registró cinco workflows exitosos en el fork y, según la pantalla del PR #96 aportada por el equipo, diez checks exitosos, uno omitido (s14-ec01) y ningún conflicto. [Backend](https://github.com/Nnigarp/AS_202620_PROYECTO_CAMPUSMARKET/actions/runs/46080840087) · [Flutter](https://github.com/Nnigarp/AS_202620_PROYECTO_CAMPUSMARKET/actions/runs/46080840006) · [Compose](https://github.com/Nnigarp/AS_202620_PROYECTO_CAMPUSMARKET/actions/runs/46080840040) · [S10](https://github.com/Nnigarp/AS_202620_PROYECTO_CAMPUSMARKET/actions/runs/46080840038) · [Web/Android](https://github.com/Nnigarp/AS_202620_PROYECTO_CAMPUSMARKET/actions/runs/46080840049). Los checks del nuevo commit de ratificación y del futuro master deben verificarse por separado. El check omitido no demuestra una nueva medición EC-01. Persiste la ausencia de originales del jurado y pares.
+
+## Verificación institucional del PR #96
+
+Consulta de GitHub del 29/nov/2026: master `2e500a797efb109742cf7555b5a08df80def1995`, merge [PR #96](https://github.com/ISCOUTB/AS_202620_PROYECTO_CAMPUSMARKET/pull/96) del 27/nov a las 19:20:08 COT. Los cinco workflows de push corresponden al SHA exacto y terminaron en success. Los checks registran nueve éxitos, cero fallos y un omitido.
+
+| Workflow | Evidencia exacta | Resultado |
+|---|---|---|
+| Backend | [46087329049](https://github.com/ISCOUTB/AS_202620_PROYECTO_CAMPUSMARKET/actions/runs/46087329049) | test y documentacion aprobados |
+| Flutter | [46087329064](https://github.com/ISCOUTB/AS_202620_PROYECTO_CAMPUSMARKET/actions/runs/46087329064) | frontend aprobado |
+| Compose | [46087329154](https://github.com/ISCOUTB/AS_202620_PROYECTO_CAMPUSMARKET/actions/runs/46087329154) | compose aprobado; s14-ec01 omitido |
+| S10 | [46087329037](https://github.com/ISCOUTB/AS_202620_PROYECTO_CAMPUSMARKET/actions/runs/46087329037) | contrato-publico aprobado |
+| Web/Android | [46087329113](https://github.com/ISCOUTB/AS_202620_PROYECTO_CAMPUSMARKET/actions/runs/46087329113) | web-desktop, web-mobile y android aprobados |
+| SonarCloud | [140799955179](https://github.com/ISCOUTB/AS_202620_PROYECTO_CAMPUSMARKET/runs/140799955179) | Quality Gate aprobado |
+
+La omisión de EC-01 no acredita latencia visible. Estos resultados son del merge #96, no del commit posterior que registra esta evidencia. El pipeline de cualquier revisión posterior debe comprobarse en [Actions institucionales](https://github.com/ISCOUTB/AS_202620_PROYECTO_CAMPUSMARKET/actions?query=branch%3Amaster) con su SHA exacto; el enlace al run posterior se incorpora en la entrega SAVIO o en el PR, sin generar un nuevo commit solo para registrar su propio resultado. No se modifica producción.

@@ -14,7 +14,7 @@
 | 6. Ejecución | [06-vista-ejecucion](06-vista-ejecucion.md): autenticación, publicaciones y persistencia |
 | 7. Despliegue | [07-vista-despliegue](07-vista-despliegue.md): Dokploy, `api` + `db`, Flutter en `/app/`, persistencia en volúmenes, digest GHCR, rollback productivo no acreditado |
 | 8. Conceptos transversales | [08-conceptos](08-conceptos-transversales.md): consistencia S12, seguridad/privacidad S13 y [auditoría CI](../../.github/workflows/s13-dependencias.yml) |
-| 9. Decisiones | [09-decisiones](09-decisiones.md), ADR-0001…0025 y [ADR-0026 propuesto](../adr/0026-incorporar-auditoria-de-dependencias-python-en-ci.md) |
+| 9. Decisiones | [09-decisiones](09-decisiones.md), ADR-0001…0025, [ADR-0026 propuesto](../adr/0026-incorporar-auditoria-de-dependencias-python-en-ci.md) y [ADR-0027 aceptado](../adr/0027-validar-trazabilidad-documental-en-ci.md) |
 | 10. Calidad | [10-escenarios](10-escenarios-de-calidad.md) · [árbol](10-arbol-de-utilidad.md); no equiparar medidas HTTP aisladas con navegador público |
 | 11. Riesgos | [11-riesgos](11-riesgos-y-deuda-tecnica.md): riesgos STRIDE aceptados provisionalmente, backup y privacidad pendiente |
 | 12. Glosario | [12-glosario](12-glosario.md) |
@@ -162,8 +162,8 @@ Secuencia: [06-vista-ejecucion.md](06-vista-ejecucion.md).
 
 ## 7. Vista de despliegue
 
-La última promoción observada (3/nov) usa la imagen Web + API `11d92aa9…`, fuente
-`46ede525602161826b75273fbb12528e739908cc`, en `api`; `db` conserva MySQL 8.4.
+La promoción histórica del 3/nov usó la imagen Web + API `11d92aa9…`, fuente
+`46ede525602161826b75273fbb12528e739908cc`. La referencia productiva verificada en S17 corresponde a la promoción del 24/nov: fuente `4af0e620beab1aa344af1cdcc4f275252db66807`, digest `sha256:42a3258b215c9b06d26b92761e8d2c95a03642fb50032a112eda3a1d696d5a9d`, en `api`; `db` conserva MySQL 8.4. Véase [referencia S10](../../.github/s10-produccion.json) y [evidencia institucional](../cierre-arquitectonico/evidencias-cierre.md).
 Flutter Web se sirve en `/app/` desde esa API, sin tercer contenedor. El header
 coincidente no demuestra por sí solo toda la identidad instalada. El 8/nov se
 observan `/health` GET 200, `/app/` HEAD 200 y `/universidades` GET 500; no se hizo
@@ -174,7 +174,7 @@ distintas. S8/Azure/Pages y la observación del 4/oct siguen en la
 ## 8. Conceptos transversales
 
 Once tablas declaradas y único escritor por contexto, sin repositories ajenos.
-La guarda automática omite `solicitudes_idempotentes`: esa cobertura queda abierta.
+Desde S17 la guarda automática incluye `solicitudes_idempotentes` como propiedad de Publicaciones y cubre las once tablas declaradas en su alcance estático de SQL literal. No certifica SQL dinámico.
 Sesiones revocables,
 scrypt, capacidad de moderación por ID comprobado, límites de cuerpo/trabajo y
 observabilidad sin credenciales. SQL y archivos usan compensación ante errores.
@@ -182,8 +182,7 @@ Detalle: [08-conceptos-transversales.md](08-conceptos-transversales.md).
 
 ## 9. Decisiones arquitectónicas
 
-[09-decisiones.md](09-decisiones.md) indexa ADR-0001 a ADR-0026. Los ADR aceptados
-conservan su contenido; decisiones posteriores indican qué extienden o sustituyen.
+[09-decisiones.md](09-decisiones.md) indexa ADR-0001 a ADR-0027. S17 no reescribe los ADR previamente aceptados; decisiones posteriores indican qué extienden o sustituyen. Se conserva declarado el incumplimiento histórico de inmutabilidad en ADR-0002/0003.
 ADR-0002 y despliegue S8 son historia. ADR-0018 fue aceptado para preparación;
 el estado operativo posterior se actualiza en el índice, sin reescribir ese ADR.
 La lectura agrupada explica qué complementa o sustituye cada decisión.

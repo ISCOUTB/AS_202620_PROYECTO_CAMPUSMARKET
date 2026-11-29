@@ -111,3 +111,18 @@ Base `2d2848922db799389ffdcf0db4ef50437cd27ef2`. [Matriz S1–S14 y evidencia de
 ## Seguimiento S17 del 27 de noviembre
 
 La guarda de único escritor cubre ahora las once tablas declaradas y tiene un control de sensibilidad sobre idempotencia. S10 vuelve a contrastar el contrato con la imagen del 24 de noviembre. El [registro de cierre](../cierre-arquitectonico/matriz-retroalimentacion.md) conserva las condiciones de restauración, rollback, privacidad y medición visible. Los resultados anteriores de esta sección corresponden a sus fechas.
+
+## Deuda aplazada al cierre S17 — 29/nov/2026
+
+La [matriz S17](../cierre-arquitectonico/matriz-retroalimentacion.md) conserva seis aplazamientos; ninguno se da por resuelto por un pipeline verde.
+
+| ID | Deuda o dependencia | Motivo técnico y condición de cierre |
+|---|---|---|
+| RF-06 | EC-01 visible | Observador confundió filtros; validar observador, bundle y fixture bajo recursos fijados, diez intentos y ≥9/10 en ≤2 s. |
+| RF-07a | Restauración SQL y fotos | Copias de instantes distintos pueden crear referencias huérfanas; restaurar ambos volúmenes en aislamiento desde un punto consistente y medir RPO/RTO. |
+| RF-07b | Rollback productivo | Riesgo de incompatibilidad de esquema/clientes; autorización, digest recuperable, copia verificada, ventana y criterio de aborto. |
+| RF-07c | Privacidad y retención | Borrado arbitrario afecta trazabilidad y retención indefinida aumenta exposición; aprobación institucional y ensayo de eliminación aislado. |
+| RF-08 | Cotejo académico S16 | No se dispone de consigna verificable del desafío; contrastar SAVIO y guía con evidencia de flujo y revisión servida. No equivale a deuda de código. |
+| RF-09 | Cobertura de jurado y pares | El integrante informa que no recibió otras recomendaciones; sin originales o confirmación docente no se puede verificar el denominador. Dependencia documental, no defecto funcional. |
+
+La guarda de once tablas y la referencia S10 quedaron corregidas en PR #96; la [evidencia institucional](../cierre-arquitectonico/evidencias-cierre.md) distingue el SHA evaluado de la imagen productiva.

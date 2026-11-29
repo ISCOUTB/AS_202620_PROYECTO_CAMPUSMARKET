@@ -26,7 +26,7 @@ Contrato vigente: [OpenAPI v2](../../contracts/openapi-v2.json), API 2.0.0.
 
 Los routers delegan en sus services y estos en sus repositories. `db.py` comparte
 la conexión/transacción. Usuarios escribe usuarios/sesiones/intentos;
-Publicaciones escribe publicaciones/fotos; Administración escribe reportes.
+Publicaciones escribe publicaciones, fotos y `solicitudes_idempotentes`; Administración escribe reportes.
 Catálogo lee a través del servicio de Publicaciones. Administración solicita
 ocultamiento por ese servicio y no escribe sus tablas.
 
