@@ -61,9 +61,7 @@ autoridad para escribir tablas de otro contexto.
 La tabla cubre once declaraciones SQL del código. Publicaciones lee la universidad
 del autor desde `usuarios` al crear; es una dependencia de lectura SQL compartida,
 no escritura ni importación de su repository. No se afirma aislamiento físico
-entre esquemas. La guarda `test_propiedad_datos.py` aún omite
-`solicitudes_idempotentes` en `OWNERS`; la lectura no encontró otro escritor, pero
-esa cobertura automática sigue pendiente ([riesgo documental](11-riesgos-y-deuda-tecnica.md)).
+entre esquemas. Desde S17 la [guarda de propiedad](../../backend/tests/test_propiedad_datos.py) incluye `solicitudes_idempotentes` en `OWNERS` como propiedad de Publicaciones; el control de sensibilidad detecta un escritor indebido desde Catálogo. El alcance es SQL literal reconocido, no SQL dinámico.
 
 ## 8.5 Seguridad y comunicación
 
@@ -171,11 +169,10 @@ Los favoritos son información privada de una cuenta, no una preferencia global 
 
 OpenAPI del código se compara con `app.openapi()` en CI. S10 resuelve la base
 oficial explícitamente, sin `HEAD^1`. La [referencia productiva](../../.github/s10-produccion.json)
-fija contrato y runtime `46ede525602161826b75273fbb12528e739908cc`, con origen
-`Nnigarp/AS_202620_PROYECTO_CAMPUSMARKET` y digest `11d92aa9…`. Orquestador,
+fija contrato y runtime `4af0e620beab1aa344af1cdcc4f275252db66807`, con origen
+`Nnigarp/AS_202620_PROYECTO_CAMPUSMARKET` y digest `sha256:42a3258b215c9b06d26b92761e8d2c95a03642fb50032a112eda3a1d696d5a9d`. La referencia anterior `46ede525602161826b75273fbb12528e739908cc` / `11d92aa9…` pertenece al cierre histórico del 3/nov. Orquestador,
 contrato candidato, contrato de imagen y observación HTTP se registran por separado.
-El [S10 del master auditado](https://github.com/ISCOUTB/AS_202620_PROYECTO_CAMPUSMARKET/actions/runs/42138355890)
-aprobó nueve criterios; no demuestra disponibilidad de todas las rutas ni autoriza
+El [S10 histórico](https://github.com/ISCOUTB/AS_202620_PROYECTO_CAMPUSMARKET/actions/runs/42138355890) aprobó nueve criterios; el [S10 institucional posterior al PR #96](https://github.com/ISCOUTB/AS_202620_PROYECTO_CAMPUSMARKET/actions/runs/46087329037) también aprobó sobre `2e500a7`; no demuestra disponibilidad de todas las rutas ni autoriza
 otro Deploy. Las referencias `c7f1574`/`50d9352` pertenecen a la preparación anterior
 conservada en [la evidencia del incremento](../evidencias/incremento-2-favoritos-2026-11-03.md).
 

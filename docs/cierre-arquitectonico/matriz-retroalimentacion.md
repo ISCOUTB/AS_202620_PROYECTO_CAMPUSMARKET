@@ -45,3 +45,7 @@ El integrante Nilver aclaró el 27/nov que la observación del profesor sobre co
 
 
 **Conformidad del equipo (27/nov):** [ADR-0027 aceptado](../adr/0027-validar-trazabilidad-documental-en-ci.md) y [tres lecciones confirmadas](retrospectiva.md#conformidad-del-equipo). La aceptación no modifica las 13 filas técnicas ni acredita cobertura de los originales pendientes.
+
+## Aclaración de cobertura de las recomendaciones recibidas
+
+El 27/nov/2026, el integrante Nilver comunicó en el chat de cierre que no había otras recomendaciones adicionales y aportó el [informe técnico S16](https://github.com/ISCOUTB/AS_202620_feedback/blob/4849b408e24bc9dfd63075ea29e4c31f25932f71/revisiones/2026-2/AS_202620_PROYECTO_CAMPUSMARKET/semana-16-final.md). Se registra esta declaración como tal: las 13 filas cubren las fuentes técnicas disponibles, incluidas las evaluaciones complementarias y hallazgos propios, no trece recomendaciones de jurado. No se atribuye al docente una exención ni se certifica independientemente la cobertura de formularios no recibidos. RF-09 conserva su condición de cierre. El [pipeline institucional del PR #96](evidencias-cierre.md#verificación-institucional-del-pr-96) confirma la validación de los cambios aceptados en el SHA integrado.
